@@ -5,59 +5,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OxSameer | AI Vault</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
- min-height:100vh;display:flex;justify-content:center;
- align-items:center;padding:22px;font-family:Arial;
- color:white;background:radial-gradient(circle at top,#61278a,#160b25 70%);
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:22px;
+ font-family:Arial;
+ color:white;
+ background:radial-gradient(circle at top,#61278a,#160b25 70%);
 }
+
 .card{
- width:100%;max-width:440px;overflow:hidden;
- border:1px solid #a855f7;border-radius:28px;
+ width:100%;
+ max-width:440px;
+ overflow:hidden;
+ border:1px solid #a855f7;
+ border-radius:28px;
  background:linear-gradient(160deg,#40205d,#170d25);
  box-shadow:0 15px 60px #0009;
 }
+
 .hero{
- height:240px;display:flex;flex-direction:column;
- justify-content:center;align-items:center;
+ height:240px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
  background:linear-gradient(135deg,#c17aef,#32134f);
 }
-.logo{font-size:90px;font-weight:900;letter-spacing:-7px}
-.hero p{letter-spacing:5px;font-size:13px}
+
+.logo{
+ font-size:90px;
+ font-weight:900;
+ letter-spacing:-7px;
+}
+
+.hero p{
+ letter-spacing:5px;
+ font-size:13px;
+}
+
 .content{padding:28px 24px}
+
 .tag{
- display:inline-block;background:#e6b5ff;color:#251034;
- padding:10px 16px;border-radius:30px;font-weight:bold;
+ display:inline-block;
+ background:#e6b5ff;
+ color:#251034;
+ padding:10px 16px;
+ border-radius:30px;
+ font-weight:bold;
  font-size:12px;
 }
-h1{font-size:43px;margin-top:18px}
-.desc{color:#d4c4df;line-height:1.7;margin:14px 0 28px}
-h3{font-size:21px;line-height:1.5;margin-bottom:22px}
+
+h1{
+ font-size:43px;
+ margin-top:18px;
+}
+
+.desc{
+ color:#d4c4df;
+ line-height:1.7;
+ margin:14px 0 28px;
+}
+
+h3{
+ font-size:21px;
+ line-height:1.5;
+ margin-bottom:22px;
+}
+
 button{
- width:100%;padding:19px;border:0;border-radius:50px;
- font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px;
+ width:100%;
+ padding:19px;
+ border:0;
+ border-radius:50px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:12px;
 }
-.primary{background:white;color:#251034}
-.purple{background:#a855f7;color:white}
+
+.primary{
+ background:white;
+ color:#251034;
+}
+
+.purple{
+ background:#a855f7;
+ color:white;
+}
+
 input{
- width:100%;padding:19px;border:1px solid #a855f7;
- border-radius:15px;background:#170d25;color:white;
- font-size:14px;outline:none;margin-bottom:16px;
+ width:100%;
+ padding:19px;
+ border:1px solid #a855f7;
+ border-radius:15px;
+ background:#170d25;
+ color:white;
+ font-size:14px;
+ outline:none;
+ margin-bottom:16px;
 }
+
 .hidden{display:none}
-.note{color:#bba8ca;font-size:11px;line-height:1.6;
- text-align:center;margin-top:22px}
-.resource{text-align:center;padding:20px}
-.resource a{
- display:block;background:#a855f7;color:white;
- padding:17px;border-radius:30px;text-decoration:none;
- font-weight:bold;margin-top:20px
+
+.note{
+ color:#bba8ca;
+ font-size:11px;
+ line-height:1.6;
+ text-align:center;
+ margin-top:22px;
 }
-.footer{text-align:center;color:#bba8ca;font-size:12px;padding:0 15px 25px}
+
+.resource{
+ text-align:center;
+ padding:20px;
+}
+
+.resource a{
+ display:block;
+ background:#a855f7;
+ color:white;
+ padding:17px;
+ border-radius:30px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:20px;
+}
+
+.footer{
+ text-align:center;
+ color:#bba8ca;
+ font-size:12px;
+ padding:0 15px 25px;
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
 
 <div class="hero">
@@ -68,27 +159,44 @@ input{
 <div class="content">
 
 <span class="tag">FREE AI ACCESS 🚀</span>
+
 <h1>OxSameer</h1>
-<p class="desc">Discover powerful AI tools, resources and opportunities. Unlock your next AI discovery.</p>
+
+<p class="desc">
+Discover powerful AI tools, resources and opportunities.
+Unlock your next AI discovery.
+</p>
 
 <!-- PAGE 1: FOLLOW -->
+
 <section id="page1">
+
  <h3>Follow first to unlock the link</h3>
+
  <button class="primary" onclick="followAccount()">
   Follow @OxSameer +
  </button>
+
 </section>
 
+
 <!-- PAGE 2: CONFIRM FOLLOW -->
+
 <section id="page2" class="hidden">
+
  <h3>Have you followed @OxSameer?</h3>
+
  <button class="purple" onclick="showPage(3)">
   I've followed — Continue →
  </button>
+
 </section>
 
+
 <!-- PAGE 3: REPOST -->
+
 <section id="page3" class="hidden">
+
  <h3>Repost my official X post to continue</h3>
 
  <button class="primary" onclick="openPromoPost()">
@@ -100,35 +208,57 @@ input{
  </button>
 
  <p class="note">
-  Open the official post, repost it on X, then return here to continue.
+ Open the official post, repost it on X, then return here to continue.
  </p>
+
 </section>
 
+
 <!-- PAGE 4: SUBMIT POST LINK -->
+
 <section id="page4" class="hidden">
+
  <h3>Final step: submit the link to my official X post</h3>
 
- <input id="postLink" type="url"
- placeholder="https://x.com/OxSameer/status/...">
+ <input
+  id="postLink"
+  type="url"
+  placeholder="https://x.com/OxSameer/status/..."
+ >
 
  <button class="primary" onclick="verifyPost()">
   Verify & Unlock →
  </button>
 
  <p class="note">
-  Copy the link of the original promotional post and paste it above.
+ Copy the link of the original promotional post and paste it above.
  </p>
+
 </section>
 
+
 <!-- PAGE 5: UNLOCKED -->
+
 <section id="page5" class="hidden">
+
  <div class="resource">
+
   <h3>🎉 AI RESOURCE UNLOCKED!</h3>
+
   <p>Welcome to the OxSameer AI Vault.</p>
-  <a href="https://arena.ai/" target="_blank"
-     rel="noopener noreferrer">OPEN ARENA AI →</a>
+
+  <a
+   href="https://arena.ai/"
+   target="_blank"
+   rel="noopener noreferrer"
+  >
+   OPEN ARENA AI →
+  </a>
+
  </div>
+
 </section>
+
 
 <p class="note">
 This demo uses self-confirmation. Genuine follow and repost verification requires an authorized X integration.
@@ -136,89 +266,129 @@ This demo uses self-confirmation. Genuine follow and repost verification require
 
 </div>
 
-<div class="footer">© 2026 OxSameer | All rights reserved.</div>
+<div class="footer">
+© 2026 OxSameer | All rights reserved.
 </div>
+
+</div>
+
 
 <script>
 
-// ADD YOUR OFFICIAL PROMOTIONAL X POST URL HERE
-// AFTER PUBLISHING YOUR POST.
+// OFFICIAL PROMOTIONAL X POST
 
-const PROMO_POST_URL = "";
+const PROMO_POST_URL =
+"https://x.com/OxSameer/status/2136171646339961162";
+
+
+// CHANGE PAGE
 
 function showPage(number){
+
  for(let i=1;i<=5;i++){
-  document.getElementById("page"+i).classList.add("hidden");
+
+  document
+   .getElementById("page"+i)
+   .classList.add("hidden");
+
  }
- document.getElementById("page"+number).classList.remove("hidden");
+
+ document
+  .getElementById("page"+number)
+  .classList.remove("hidden");
+
 }
 
+
+// FOLLOW ACCOUNT
+
 function followAccount(){
+
  window.open(
   "https://x.com/OxSameer",
   "_blank",
   "noopener,noreferrer"
  );
+
  showPage(2);
+
 }
 
+
+// OPEN PROMOTIONAL POST
+
 function openPromoPost(){
- if(!PROMO_POST_URL){
-  alert("The official promotional post link has not been added yet.");
-  return;
- }
 
  window.open(
   PROMO_POST_URL,
   "_blank",
   "noopener,noreferrer"
  );
+
 }
 
-function verifyPost(){
- const link=document.getElementById("postLink").value.trim();
 
- if(!PROMO_POST_URL){
-  alert("The official promotional post URL has not been added yet.");
-  return;
- }
+// VERIFY SUBMITTED POST LINK
 
- if(!link){
-  alert("Please paste the official promotional post link.");
-  return;
- }
+function normalizeUrl(value){
 
- function normalizeUrl(value){
-  try{
-   const url=new URL(value);
+ try{
 
-   if(!["x.com","www.x.com","twitter.com","www.twitter.com"].includes(url.hostname.toLowerCase())){
-    return "";
-   }
+  const url = new URL(value.trim());
 
-   return url.hostname
-    .toLowerCase()
-    .replace("twitter.com","x.com")
-    .replace("www.","") + url.pathname.replace(/\/+$/,"").toLowerCase();
+  const host = url.hostname.toLowerCase()
+   .replace(/^www\./,"");
 
-  }catch(error){
+  if(host !== "x.com" && host !== "twitter.com"){
    return "";
   }
+
+  return host.replace("twitter.com","x.com")
+   + url.pathname.replace(/\/+$/,"").toLowerCase();
+
+ }catch(error){
+
+  return "";
+
  }
 
- const submitted=normalizeUrl(link);
- const official=normalizeUrl(PROMO_POST_URL);
+}
 
- if(!submitted || submitted!==official){
-  alert("That is not the official promotional post link. Please check and try again.");
+
+function verifyPost(){
+
+ const input = document
+  .getElementById("postLink")
+  .value
+  .trim();
+
+ if(!input){
+
+  alert("Please paste the official X post link.");
   return;
+
  }
 
- alert("Post link accepted! This demo does not verify your actual follow or repost.");
+ const submitted = normalizeUrl(input);
+
+ const official = normalizeUrl(PROMO_POST_URL);
+
+ if(!submitted || submitted !== official){
+
+  alert("Incorrect link. Please paste the official OxSameer promotional post link.");
+  return;
+
+ }
+
+ alert(
+  "Post link accepted! Remember, this demo does not verify your actual follow or repost."
+ );
 
  showPage(5);
+
 }
 
 </script>
+
 </body>
 </html>
