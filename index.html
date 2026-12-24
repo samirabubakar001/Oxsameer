@@ -3,275 +3,143 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OxSameer AI Vault</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OxSameer | AI Vault</title>
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
-
-body {
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:22px;
-  font-family:Arial,sans-serif;
-  color:white;
-  background:radial-gradient(circle at top,#61278a,#160b25 65%,#08060d);
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;display:flex;justify-content:center;
+ align-items:center;padding:22px;font-family:Arial;
+ color:white;background:radial-gradient(circle at top,#61278a,#160b25 70%);
 }
-
-.card {
-  width:100%;
-  max-width:440px;
-  border:1px solid #a855f7;
-  border-radius:28px;
-  overflow:hidden;
-  background:linear-gradient(160deg,#40205d,#170d25);
-  box-shadow:0 15px 60px #0009;
+.card{
+ width:100%;max-width:440px;overflow:hidden;
+ border:1px solid #a855f7;border-radius:28px;
+ background:linear-gradient(160deg,#40205d,#170d25);
+ box-shadow:0 15px 60px #0009;
 }
-
-.hero {
-  height:260px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#c17aef,#32134f);
+.hero{
+ height:240px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ background:linear-gradient(135deg,#c17aef,#32134f);
 }
-
-.logo {
-  font-size:90px;
-  font-weight:900;
-  letter-spacing:-7px;
+.logo{font-size:90px;font-weight:900;letter-spacing:-7px}
+.hero p{letter-spacing:5px;font-size:13px}
+.content{padding:28px 24px}
+.tag{
+ display:inline-block;background:#e6b5ff;color:#251034;
+ padding:10px 16px;border-radius:30px;font-weight:bold;
+ font-size:12px;
 }
-
-.hero p {
-  letter-spacing:5px;
-  font-size:13px;
+h1{font-size:43px;margin-top:18px}
+.desc{color:#d4c4df;line-height:1.7;margin:14px 0 28px}
+h3{font-size:21px;line-height:1.5;margin-bottom:22px}
+button{
+ width:100%;padding:19px;border:0;border-radius:50px;
+ font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px;
 }
-
-.content { padding:27px 24px; }
-
-.tag {
-  display:inline-block;
-  background:#e6b5ff;
-  color:#251034;
-  padding:9px 15px;
-  border-radius:30px;
-  font-weight:bold;
-  font-size:12px;
+.primary{background:white;color:#251034}
+.purple{background:#a855f7;color:white}
+input{
+ width:100%;padding:19px;border:1px solid #a855f7;
+ border-radius:15px;background:#170d25;color:white;
+ font-size:14px;outline:none;margin-bottom:16px;
 }
-
-h1 { font-size:44px; margin-top:18px; }
-
-.description {
-  color:#d4c4df;
-  line-height:1.6;
-  margin:12px 0 25px;
+.hidden{display:none}
+.note{color:#bba8ca;font-size:11px;line-height:1.6;
+ text-align:center;margin-top:22px}
+.resource{text-align:center;padding:20px}
+.resource a{
+ display:block;background:#a855f7;color:white;
+ padding:17px;border-radius:30px;text-decoration:none;
+ font-weight:bold;margin-top:20px
 }
-
-h3 { margin-bottom:18px; font-size:20px; }
-
-input {
-  width:100%;
-  padding:19px;
-  border:1px solid #a855f7;
-  border-radius:16px;
-  background:#170d25;
-  color:white;
-  font-size:14px;
-  outline:none;
-  margin-bottom:20px;
-}
-
-button {
-  width:100%;
-  padding:19px;
-  border:0;
-  border-radius:50px;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:12px;
-}
-
-.primary {
-  background:white;
-  color:#251034;
-}
-
-.secondary {
-  background:#a855f7;
-  color:white;
-}
-
-button:disabled {
-  opacity:.4;
-  cursor:not-allowed;
-}
-
-.hidden { display:none; }
-
-.note {
-  color:#bba8ca;
-  font-size:11px;
-  line-height:1.6;
-  text-align:center;
-  margin-top:20px;
-}
-
-.resource {
-  text-align:center;
-  padding:20px;
-  border:1px solid #a855f7;
-  border-radius:18px;
-}
-
-.resource a {
-  display:block;
-  padding:16px;
-  margin-top:18px;
-  background:#a855f7;
-  color:white;
-  text-decoration:none;
-  border-radius:30px;
-  font-weight:bold;
-}
-
-.footer {
-  text-align:center;
-  color:#bba8ca;
-  font-size:12px;
-  padding:0 15px 25px;
-}
+.footer{text-align:center;color:#bba8ca;font-size:12px;padding:0 15px 25px}
 </style>
 </head>
-
 <body>
-
 <div class="card">
 
-  <div class="hero">
-    <div class="logo">OX</div>
-    <p>THE AI VAULT</p>
-  </div>
+<div class="hero">
+ <div class="logo">OX</div>
+ <p>THE AI VAULT</p>
+</div>
 
-  <div class="content">
+<div class="content">
 
-    <span class="tag">FREE AI ACCESS 🚀</span>
+<span class="tag">FREE AI ACCESS 🚀</span>
+<h1>OxSameer</h1>
+<p class="desc">Discover powerful AI tools, resources and opportunities. Unlock your next AI discovery.</p>
 
-    <h1>OxSameer</h1>
+<!-- PAGE 1: FOLLOW ONLY -->
+<section id="page1">
+ <h3>Follow first to unlock the link</h3>
+ <button class="primary" onclick="followAccount()">
+  Follow @OxSameer +
+ </button>
+</section>
 
-    <p class="description">
-      Discover powerful AI tools, resources and opportunities.
-      Unlock your next AI discovery.
-    </p>
+<!-- PAGE 2: CONFIRM -->
+<section id="page2" class="hidden">
+ <h3>Have you followed @OxSameer?</h3>
+ <button class="purple" onclick="showPage(3)">
+  I've followed — Continue →
+ </button>
+</section>
 
-    <!-- STEP 1 -->
+<!-- PAGE 3: POST LINK -->
+<section id="page3" class="hidden">
+ <h3>Last step: copy the link to my X post and paste it below</h3>
+ <input id="postLink" type="url"
+ placeholder="https://x.com/OxSameer/status/...">
+ <button class="primary" onclick="verifyPost()">
+  Verify & Unlock →
+ </button>
+ <p class="note">Open my profile and select my promotional post. Copy its link and paste it above.</p>
+</section>
 
-    <div id="step1">
+<!-- FINAL PAGE -->
+<section id="page4" class="hidden">
+ <div class="resource">
+  <h3>🎉 AI RESOURCE UNLOCKED!</h3>
+  <p>Welcome to the OxSameer AI Vault.</p>
+  <a href="https://arena.ai/" target="_blank"
+     rel="noopener noreferrer">OPEN ARENA AI →</a>
+ </div>
+</section>
 
-      <h3>Follow first to unlock the link</h3>
-
-      <button class="primary"
-        onclick="followAccount()">
-        Follow @OxSameer +
-      </button>
-
-      <button class="secondary"
-        onclick="nextStep()">
-        I've followed — Continue →
-      </button>
-
-    </div>
-
-    <!-- STEP 2 -->
-
-    <div id="step2" class="hidden">
-
-      <h3>Last step: copy the link to my X post and paste it below</h3>
-
-      <input
-        type="url"
-        id="postLink"
-        placeholder="https://x.com/OxSameer/status/..."
-      >
-
-      <button class="primary"
-        onclick="verifyPost()">
-        Verify & Unlock →
-      </button>
-
-      <p class="note">
-        Open my X profile and select the promotional post.
-        Copy its link and paste it above.
-      </p>
-
-    </div>
-
-    <!-- RESOURCE -->
-
-    <div id="success" class="hidden">
-
-      <div class="resource">
-        <h3>🎉 AI RESOURCE UNLOCKED!</h3>
-
-        <p>You're ready to explore Arena AI.</p>
-
-        <a href="https://arena.ai/"
-           target="_blank"
-           rel="noopener noreferrer">
-          OPEN ARENA AI →
-        </a>
-      </div>
-
-    </div>
-
-    <p class="note">
-      Follow and post-link submission are self-confirmed
-      in this demo. They are not independently verified.
-    </p>
-
-  </div>
-
-  <div class="footer">
-    © 2026 OxSameer | All rights reserved.
-  </div>
+<p class="note">
+This demo uses self-confirmation. Genuine follow and repost verification requires an authorized X integration.
+</p>
 
 </div>
 
+<div class="footer">© 2026 OxSameer | All rights reserved.</div>
+</div>
+
 <script>
-
-function followAccount() {
-  window.open(
-    "https://x.com/OxSameer",
-    "_blank",
-    "noopener,noreferrer"
-  );
+function showPage(number){
+ for(let i=1;i<=4;i++){
+  document.getElementById("page"+i).classList.add("hidden");
+ }
+ document.getElementById("page"+number).classList.remove("hidden");
 }
 
-function nextStep() {
-  document.getElementById("step1").classList.add("hidden");
-  document.getElementById("step2").classList.remove("hidden");
+function followAccount(){
+ window.open("https://x.com/OxSameer","_blank","noopener,noreferrer");
+ showPage(2);
 }
 
-function verifyPost() {
+function verifyPost(){
+ const link=document.getElementById("postLink").value.trim();
+ const pattern=/^https:\/\/(www\.)?(x\.com|twitter\.com)\/OxSameer\/status\/\d+/i;
 
-  const link = document.getElementById("postLink").value.trim();
-
-  const validLink =
-    /^https:\/\/(www\.)?(x\.com|twitter\.com)\/OxSameer\/status\/\d+/i;
-
-  if (!validLink.test(link)) {
-    alert("Please paste a valid link to an OxSameer X post.");
-    return;
-  }
-
-  document.getElementById("step2").classList.add("hidden");
-  document.getElementById("success").classList.remove("hidden");
+ if(!pattern.test(link)){
+  alert("Please paste a valid OxSameer X post link.");
+  return;
+ }
+ showPage(4);
 }
-
 </script>
-
 </body>
 </html>
