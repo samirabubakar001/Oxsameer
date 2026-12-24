@@ -71,7 +71,7 @@ input{
 <h1>OxSameer</h1>
 <p class="desc">Discover powerful AI tools, resources and opportunities. Unlock your next AI discovery.</p>
 
-<!-- PAGE 1: FOLLOW ONLY -->
+<!-- PAGE 1: FOLLOW -->
 <section id="page1">
  <h3>Follow first to unlock the link</h3>
  <button class="primary" onclick="followAccount()">
@@ -79,7 +79,7 @@ input{
  </button>
 </section>
 
-<!-- PAGE 2: CONFIRM -->
+<!-- PAGE 2: CONFIRM FOLLOW -->
 <section id="page2" class="hidden">
  <h3>Have you followed @OxSameer?</h3>
  <button class="purple" onclick="showPage(3)">
@@ -87,19 +87,41 @@ input{
  </button>
 </section>
 
-<!-- PAGE 3: POST LINK -->
+<!-- PAGE 3: REPOST -->
 <section id="page3" class="hidden">
- <h3>Last step: copy the link to my X post and paste it below</h3>
+ <h3>Repost my official X post to continue</h3>
+
+ <button class="primary" onclick="openPromoPost()">
+  Repost on X ↗
+ </button>
+
+ <button class="purple" onclick="showPage(4)">
+  I've reposted — Continue →
+ </button>
+
+ <p class="note">
+  Open the official post, repost it on X, then return here to continue.
+ </p>
+</section>
+
+<!-- PAGE 4: SUBMIT POST LINK -->
+<section id="page4" class="hidden">
+ <h3>Final step: submit the link to my official X post</h3>
+
  <input id="postLink" type="url"
  placeholder="https://x.com/OxSameer/status/...">
+
  <button class="primary" onclick="verifyPost()">
   Verify & Unlock →
  </button>
- <p class="note">Open my profile and select my promotional post. Copy its link and paste it above.</p>
+
+ <p class="note">
+  Copy the link of the original promotional post and paste it above.
+ </p>
 </section>
 
-<!-- FINAL PAGE -->
-<section id="page4" class="hidden">
+<!-- PAGE 5: UNLOCKED -->
+<section id="page5" class="hidden">
  <div class="resource">
   <h3>🎉 AI RESOURCE UNLOCKED!</h3>
   <p>Welcome to the OxSameer AI Vault.</p>
@@ -118,28 +140,85 @@ This demo uses self-confirmation. Genuine follow and repost verification require
 </div>
 
 <script>
+
+// ADD YOUR OFFICIAL PROMOTIONAL X POST URL HERE
+// AFTER PUBLISHING YOUR POST.
+
+const PROMO_POST_URL = "";
+
 function showPage(number){
- for(let i=1;i<=4;i++){
+ for(let i=1;i<=5;i++){
   document.getElementById("page"+i).classList.add("hidden");
  }
  document.getElementById("page"+number).classList.remove("hidden");
 }
 
 function followAccount(){
- window.open("https://x.com/OxSameer","_blank","noopener,noreferrer");
+ window.open(
+  "https://x.com/OxSameer",
+  "_blank",
+  "noopener,noreferrer"
+ );
  showPage(2);
+}
+
+function openPromoPost(){
+ if(!PROMO_POST_URL){
+  alert("The official promotional post link has not been added yet.");
+  return;
+ }
+
+ window.open(
+  PROMO_POST_URL,
+  "_blank",
+  "noopener,noreferrer"
+ );
 }
 
 function verifyPost(){
  const link=document.getElementById("postLink").value.trim();
- const pattern=/^https:\/\/(www\.)?(x\.com|twitter\.com)\/OxSameer\/status\/\d+/i;
 
- if(!pattern.test(link)){
-  alert("Please paste a valid OxSameer X post link.");
+ if(!PROMO_POST_URL){
+  alert("The official promotional post URL has not been added yet.");
   return;
  }
- showPage(4);
+
+ if(!link){
+  alert("Please paste the official promotional post link.");
+  return;
+ }
+
+ function normalizeUrl(value){
+  try{
+   const url=new URL(value);
+
+   if(!["x.com","www.x.com","twitter.com","www.twitter.com"].includes(url.hostname.toLowerCase())){
+    return "";
+   }
+
+   return url.hostname
+    .toLowerCase()
+    .replace("twitter.com","x.com")
+    .replace("www.","") + url.pathname.replace(/\/+$/,"").toLowerCase();
+
+  }catch(error){
+   return "";
+  }
+ }
+
+ const submitted=normalizeUrl(link);
+ const official=normalizeUrl(PROMO_POST_URL);
+
+ if(!submitted || submitted!==official){
+  alert("That is not the official promotional post link. Please check and try again.");
+  return;
+ }
+
+ alert("Post link accepted! This demo does not verify your actual follow or repost.");
+
+ showPage(5);
 }
+
 </script>
 </body>
 </html>
